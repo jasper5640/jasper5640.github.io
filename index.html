@@ -1,0 +1,1387 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>老卵俱乐部_上海本土文化视频社区_老卵俱乐部原创影像平台</title>
+<meta name="description" content="老卵俱乐部官方网站，深耕上海本土文化与城市记忆的原创视频品牌，记录弄堂烟火、方言段子与街头故事，为创作者搭建有温度的内容生态。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8452d'/%3E%3Cpath d='M20 18h10c6 0 10 3 10 8 0 4-2 6-5 7 4 1 6 4 6 8 0 6-4 9-11 9H20z' fill='%23fdf6ee'/%3E%3Ccircle cx='46' cy='22' r='4' fill='%23f0b429'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#1d1a17;
+    --ink-soft:#4a423c;
+    --paper:#fdf6ee;
+    --paper-2:#f6eadd;
+    --red:#c8452d;
+    --red-deep:#a3331f;
+    --amber:#e2a12b;
+    --amber-soft:#f3d9a4;
+    --olive:#6b6a3a;
+    --line:#e3d2c0;
+    --shadow:0 10px 30px rgba(60,38,20,.10);
+    --radius:14px;
+    --head-h:104px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head-h) + 12px);}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;}
+  h1,h2,h3,h4{margin:0;line-height:1.3;letter-spacing:.01em;}
+  p{margin:0;}
+  ul{margin:0;padding:0;list-style:none;}
+  .wrap{width:min(1180px,92%);margin:0 auto;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+
+  /* ---------- 吸顶公告 + 页头 ---------- */
+  .sticky-shell{position:sticky;top:0;z-index:60;box-shadow:0 4px 18px rgba(70,44,24,.10);}
+  .notice{
+    background:linear-gradient(90deg,var(--red-deep),var(--red) 55%,#d9642f);
+    color:#fff6ea;
+    font-size:13.5px;
+    display:flex;align-items:center;gap:12px;
+    padding:8px 0;
+  }
+  .notice .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .notice-tag{
+    flex:0 0 auto;background:#f0b429;color:#3a2109;font-weight:700;
+    font-size:12px;padding:1px 9px;border-radius:99px;letter-spacing:.06em;
+  }
+  .notice p{flex:1 1 320px;min-width:0;}
+  .notice a{text-decoration:underline;text-underline-offset:3px;font-weight:600;white-space:nowrap;}
+  .site-head{
+    background:rgba(253,246,238,.96);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .head-row{display:flex;align-items:center;gap:20px;padding:12px 0;}
+  .brand{display:flex;align-items:center;gap:11px;flex:0 0 auto;}
+  .brand-mark{
+    width:44px;height:44px;border-radius:12px;background:var(--red);
+    display:grid;place-items:center;color:#fdf6ee;font-weight:800;font-size:19px;
+    box-shadow:0 4px 10px rgba(200,69,45,.35);
+  }
+  .brand-name{font-size:19px;font-weight:800;letter-spacing:.04em;}
+  .brand-sub{font-size:11.5px;color:var(--ink-soft);letter-spacing:.22em;}
+  .nav{display:flex;gap:4px;flex:1 1 auto;flex-wrap:wrap;}
+  .nav a{
+    font-size:14.5px;padding:7px 11px;border-radius:8px;color:var(--ink-soft);font-weight:600;
+    transition:background .18s,color .18s;
+  }
+  .nav a:hover{background:var(--paper-2);color:var(--red-deep);}
+  .head-tools{display:flex;align-items:center;gap:10px;flex:0 0 auto;}
+  .search-box{position:relative;display:flex;align-items:center;}
+  .search-box input{
+    width:186px;padding:8px 34px 8px 13px;border-radius:99px;border:1.5px solid var(--line);
+    background:#fff;font-size:13.5px;color:var(--ink);outline:none;transition:border-color .2s,width .2s;
+  }
+  .search-box input:focus{border-color:var(--red);width:216px;}
+  .search-box .go{
+    position:absolute;right:3px;border:0;background:var(--red);color:#fff;border-radius:99px;
+    width:28px;height:28px;font-size:13px;display:grid;place-items:center;
+  }
+  .btn{
+    border:0;border-radius:99px;padding:9px 18px;font-size:14px;font-weight:700;
+    background:var(--red);color:#fff;transition:transform .16s,box-shadow .16s,background .16s;
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(200,69,45,.32);background:var(--red-deep);}
+  .btn-ghost{background:transparent;color:var(--red-deep);border:1.5px solid var(--red);}
+  .btn-ghost:hover{background:var(--red);color:#fff;}
+  .btn-dark{background:var(--ink);}
+  .btn-dark:hover{background:#000;}
+  .nav-toggle{display:none;background:#fff;border:1.5px solid var(--line);border-radius:10px;width:40px;height:38px;font-size:17px;color:var(--ink);}
+  .search-feedback{
+    font-size:13px;color:var(--red-deep);background:var(--amber-soft);
+    border-radius:8px;padding:6px 12px;margin:0 0 10px;display:none;
+  }
+  .search-feedback.on{display:block;}
+
+  @media (max-width:960px){
+    .nav-toggle{display:block;}
+    .nav{
+      display:none;position:absolute;left:0;right:0;top:100%;background:#fff;
+      border-bottom:1px solid var(--line);padding:10px 4%;flex-direction:column;gap:2px;
+      box-shadow:var(--shadow);
+    }
+    .nav.open{display:flex;}
+    .head-row{position:relative;flex-wrap:wrap;}
+    .head-tools{order:3;width:100%;justify-content:space-between;}
+    .search-box{flex:1;}
+    .search-box input{width:100%;}
+    .search-box input:focus{width:100%;}
+    .brand-sub{display:none;}
+  }
+  @media (max-width:560px){
+    .head-row{padding:10px 0;gap:10px;}
+    .nav-toggle{order:2;}
+    .brand{flex:1;}
+    .nav{order:4;flex-basis:100%;}
+  }
+
+  /* ---------- 首屏（居中大标题 + 宽幅主视觉）---------- */
+  .hero{padding:46px 0 10px;position:relative;}
+  .hero-head{text-align:center;max-width:860px;margin:0 auto 26px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+    letter-spacing:.2em;color:var(--red-deep);background:var(--amber-soft);
+    padding:5px 14px;border-radius:99px;margin-bottom:16px;
+  }
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);}
+  h1{
+    font-size:clamp(30px,4.6vw,52px);
+    font-weight:900;letter-spacing:.02em;color:var(--ink);
+  }
+  h1 .hl{
+    color:var(--red-deep);
+    background:linear-gradient(transparent 68%, var(--amber-soft) 68%);
+  }
+  .hero-lead{
+    margin-top:16px;font-size:16.5px;color:var(--ink-soft);max-width:720px;margin-left:auto;margin-right:auto;
+  }
+  .hero-visual{
+    position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);
+    border:1px solid var(--line);aspect-ratio:21/9;background:var(--paper-2);
+  }
+  .hero-visual svg{width:100%;height:100%;display:block;}
+  .hero-visual .badge{
+    position:absolute;left:22px;bottom:22px;background:rgba(29,26,23,.86);color:#fff2e2;
+    padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:600;backdrop-filter:blur(4px);
+    max-width:min(420px,70%);
+  }
+  .hero-visual .badge b{color:var(--amber);}
+  .hero-stats{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px;
+  }
+  .stat{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .stat .num{font-size:27px;font-weight:900;color:var(--red-deep);letter-spacing:.01em;}
+  .stat .num small{font-size:14px;font-weight:700;margin-left:2px;color:var(--ink-soft);}
+  .stat .lab{font-size:13px;color:var(--ink-soft);}
+  .hero-intro{
+    display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;margin-top:26px;align-items:start;
+  }
+  .intro-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;}
+  .intro-card h2{font-size:18px;margin-bottom:8px;color:var(--red-deep);}
+  .intro-card p{font-size:14.8px;color:var(--ink-soft);}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+  .hero-side{display:flex;flex-direction:column;gap:12px;}
+  .mini-card{
+    background:linear-gradient(135deg,#fff,#fbf1e5);border:1px dashed var(--line);
+    border-radius:var(--radius);padding:15px 17px;
+  }
+  .mini-card .t{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:4px;}
+  .mini-card .d{font-size:13px;color:var(--ink-soft);}
+  @media (max-width:820px){
+    .hero-intro{grid-template-columns:minmax(0,1fr);}
+    .hero-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+    .stat{padding:12px;}
+    .stat .num{font-size:21px;}
+    .hero-visual{aspect-ratio:16/10;}
+    .hero-visual .badge{left:12px;bottom:12px;font-size:12px;padding:8px 12px;}
+  }
+
+  /* ---------- 通用 section ---------- */
+  section{padding:52px 0;}
+  .sec-head{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:26px;}
+  .sec-head .titles{flex:1 1 320px;min-width:0;}
+  .sec-kicker{
+    font-size:12.5px;font-weight:800;letter-spacing:.26em;color:var(--red);
+    display:block;margin-bottom:6px;
+  }
+  .sec-head h2{font-size:clamp(23px,2.8vw,31px);font-weight:900;}
+  .sec-head .desc{font-size:14px;color:var(--ink-soft);margin-top:7px;max-width:640px;}
+  .alt-bg{background:var(--paper-2);}
+
+  /* ---------- 视频区：一幅重点大图 + 文字列表 ---------- */
+  .video-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start;}
+  .feature{
+    background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);
+  }
+  .feature .thumb{position:relative;aspect-ratio:16/9;background:var(--paper-2);}
+  .feature .thumb svg{width:100%;height:100%;display:block;}
+  .play-dot{
+    position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+  }
+  .play-dot span{
+    width:58px;height:58px;border-radius:50%;background:rgba(253,246,238,.92);color:var(--red-deep);
+    display:grid;place-items:center;font-size:21px;padding-left:4px;box-shadow:0 6px 20px rgba(0,0,0,.25);
+  }
+  .feature .body{padding:18px 20px 20px;}
+  .tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px;}
+  .tag{
+    font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;
+    background:var(--amber-soft);color:#6b4a10;letter-spacing:.04em;
+  }
+  .tag.red{background:#f8ded6;color:var(--red-deep);}
+  .tag.green{background:#e4e7d2;color:#4c5222;}
+  .feature h3{font-size:20px;margin-bottom:7px;}
+  .feature .sum{font-size:14px;color:var(--ink-soft);}
+  .meta-row{
+    display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:12.5px;color:#7a6b5f;margin-top:12px;
+  }
+  .meta-row .dot{width:4px;height:4px;border-radius:50%;background:#bfae9d;display:inline-block;}
+  .action-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .act-btn{
+    border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:6px 13px;
+    font-size:12.8px;font-weight:700;color:var(--ink-soft);display:inline-flex;align-items:center;gap:6px;
+    transition:all .16s;
+  }
+  .act-btn:hover{border-color:var(--red);color:var(--red-deep);}
+  .act-btn.liked{background:#f8ded6;border-color:var(--red);color:var(--red-deep);}
+  .act-btn.saved{background:#fdf0cf;border-color:var(--amber);color:#77550f;}
+
+  .vlist{display:flex;flex-direction:column;gap:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;}
+  .vitem{padding:16px 18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px minmax(0,1fr);gap:13px;transition:background .16s;}
+  .vitem:last-child{border-bottom:0;}
+  .vitem:hover{background:#fdf1e4;}
+  .vnum{
+    width:44px;height:44px;border-radius:12px;background:var(--paper-2);color:var(--red-deep);
+    display:grid;place-items:center;font-weight:900;font-size:16px;
+  }
+  .vitem h4{font-size:15.5px;margin-bottom:3px;}
+  .vitem .vsum{font-size:13px;color:var(--ink-soft);}
+  .vitem .vmeta{font-size:12px;color:#82715f;margin-top:6px;display:flex;flex-wrap:wrap;gap:10px;}
+  @media (max-width:860px){
+    .video-layout{grid-template-columns:minmax(0,1fr);}
+  }
+
+  /* ---------- 专题 ---------- */
+  .topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+  .topic-card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;
+    transition:transform .18s,box-shadow .18s;
+  }
+  .topic-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);}
+  .topic-card .status{
+    align-self:flex-start;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:99px;
+    background:#e4e7d2;color:#4c5222;letter-spacing:.05em;
+  }
+  .topic-card .status.hot{background:#f8ded6;color:var(--red-deep);}
+  .topic-card h3{font-size:17px;}
+  .topic-card .tdesc{font-size:13.5px;color:var(--ink-soft);}
+  .topic-card ul{display:flex;flex-direction:column;gap:7px;margin-top:2px;}
+  .topic-card ul li{font-size:13px;color:var(--ink-soft);padding-left:16px;position:relative;}
+  .topic-card ul li::before{content:"›";position:absolute;left:0;color:var(--red);font-weight:800;}
+  .topic-card .timg{aspect-ratio:16/9;border-radius:11px;overflow:hidden;background:var(--paper-2);}
+  .topic-card .timg svg{width:100%;height:100%;display:block;}
+  @media (max-width:900px){.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media (max-width:620px){.topic-grid{grid-template-columns:minmax(0,1fr);}}
+
+  /* ---------- 关键词深度解析 ---------- */
+  .deep-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start;}
+  .deep-body h3{font-size:18.5px;margin:24px 0 9px;color:var(--red-deep);}
+  .deep-body h3:first-child{margin-top:0;}
+  .deep-body p{font-size:14.8px;color:var(--ink-soft);margin-bottom:10px;}
+  .deep-aside{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;position:relative;
+  }
+  .deep-aside .aside-img{aspect-ratio:4/3;border-radius:12px;overflow:hidden;margin-bottom:14px;background:var(--paper-2);}
+  .deep-aside .aside-img svg{width:100%;height:100%;display:block;}
+  .deep-aside h4{font-size:15px;margin-bottom:8px;}
+  .deep-aside li{font-size:13.2px;color:var(--ink-soft);padding:7px 0;border-bottom:1px dashed var(--line);}
+  .deep-aside li:last-child{border-bottom:0;}
+  .deep-aside li b{color:var(--red-deep);}
+  @media (max-width:860px){.deep-grid{grid-template-columns:minmax(0,1fr);}}
+
+  /* ---------- 创作者：双列简介 ---------- */
+  .author-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+  .author{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;
+    grid-template-columns:60px minmax(0,1fr);gap:15px;align-items:start;transition:box-shadow .18s,transform .18s;
+  }
+  .author:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+  .avatar{
+    width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:21px;color:#fff;
+    letter-spacing:.02em;
+  }
+  .a1{background:linear-gradient(135deg,#c8452d,#e2854f);}
+  .a2{background:linear-gradient(135deg,#6b6a3a,#9a9647);}
+  .a3{background:linear-gradient(135deg,#e2a12b,#c07c14);}
+  .a4{background:linear-gradient(135deg,#4a423c,#7d6f62);}
+  .a5{background:linear-gradient(135deg,#a3331f,#d9642f);}
+  .a6{background:linear-gradient(135deg,#3f5a52,#6d8b7f);}
+  .author h3{font-size:16px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .author .field{font-size:11.5px;font-weight:800;background:var(--amber-soft);color:#6b4a10;padding:1px 8px;border-radius:99px;}
+  .author .nums{font-size:12.5px;color:#82715f;margin:4px 0 7px;display:flex;gap:12px;flex-wrap:wrap;}
+  .author .bio{font-size:13.2px;color:var(--ink-soft);}
+  .author .a-open{
+    margin-top:9px;font-size:12.5px;font-weight:800;color:var(--red-deep);background:none;border:0;padding:0;
+    text-decoration:underline;text-underline-offset:3px;
+  }
+  @media (max-width:760px){.author-grid{grid-template-columns:minmax(0,1fr);}}
+
+  /* ---------- 评论：双列短评 ---------- */
+  .comment-cols{columns:2;column-gap:18px;}
+  .comment{
+    break-inside:avoid;background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:15px 17px;margin-bottom:16px;
+  }
+  .comment .chead{display:flex;align-items:center;gap:9px;margin-bottom:7px;}
+  .cavatar{
+    width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;
+    flex:0 0 auto;
+  }
+  .comment .cname{font-size:13.5px;font-weight:800;}
+  .comment .ctime{font-size:11.5px;color:#9a8a7b;margin-left:auto;}
+  .comment p{font-size:13.6px;color:var(--ink-soft);}
+  .comment .cmeta{font-size:12px;color:#9a8a7b;margin-top:8px;display:flex;gap:12px;}
+  .cscore{
+    display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:16px 18px;margin-bottom:16px;
+  }
+  .cscore .big{font-size:38px;font-weight:900;color:var(--red-deep);line-height:1;}
+  .cscore .stars{color:var(--amber);font-size:16px;letter-spacing:2px;}
+  .cscore .sdesc{font-size:12.5px;color:var(--ink-soft);}
+  @media (max-width:760px){.comment-cols{columns:1;}}
+
+  /* ---------- 榜单 / 动态 ---------- */
+  .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start;}
+  .rank-card,.news-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;}
+  .rank-card h3,.news-card h3{font-size:16.5px;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+  .rank-card h3 span,.news-card h3 span{
+    font-size:11.5px;background:var(--red);color:#fff;padding:1px 8px;border-radius:99px;letter-spacing:.05em;
+  }
+  .rank-row{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);}
+  .rank-row:last-child{border-bottom:0;}
+  .rank-row .rno{font-weight:900;color:var(--red-deep);font-size:14px;}
+  .rank-row .rname{font-size:14px;font-weight:700;}
+  .rank-row .rsub{font-size:12px;color:#82715f;}
+  .rank-row .rval{font-size:12.5px;font-weight:800;color:var(--olive);white-space:nowrap;}
+  .news-item{padding:10px 0;border-bottom:1px dashed var(--line);}
+  .news-item:last-child{border-bottom:0;}
+  .news-item .nd{font-size:11.5px;color:var(--red-deep);font-weight:800;letter-spacing:.06em;}
+  .news-item .nt{font-size:14px;font-weight:700;margin:1px 0 2px;}
+  .news-item .nx{font-size:12.8px;color:var(--ink-soft);}
+  @media (max-width:820px){.two-col{grid-template-columns:minmax(0,1fr);}}
+
+  /* ---------- FAQ ---------- */
+  .faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;}
+  details{
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden;
+  }
+  summary{
+    list-style:none;cursor:pointer;padding:14px 44px 14px 17px;font-size:14.5px;font-weight:700;
+    position:relative;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary::after{
+    content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);
+    font-size:18px;font-weight:700;color:var(--red);
+  }
+  details[open] summary::after{content:"–";}
+  details .faq-body{padding:0 17px 15px;font-size:13.6px;color:var(--ink-soft);}
+  @media (max-width:760px){.faq-grid{grid-template-columns:minmax(0,1fr);}}
+
+  /* ---------- 合作 / 投稿 ---------- */
+  .partners{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+  .partner{
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;
+    font-size:13.5px;font-weight:800;color:var(--ink-soft);
+  }
+  .partner small{display:block;font-weight:500;font-size:11.5px;color:#9a8a7b;margin-top:3px;}
+  .submit-band{
+    margin-top:26px;background:linear-gradient(120deg,#a3331f,#c8452d 60%,#d9642f);color:#fff5e8;
+    border-radius:18px;padding:28px 30px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;
+  }
+  .submit-band h3{font-size:21px;margin-bottom:5px;}
+  .submit-band p{font-size:13.8px;opacity:.92;max-width:520px;}
+  .submit-band .btn{background:#fff;color:var(--red-deep);}
+  .submit-band .btn:hover{background:var(--amber-soft);box-shadow:0 6px 18px rgba(0,0,0,.2);}
+  .submit-band .btn-ghost{border-color:#fff5e8;color:#fff5e8;}
+  .submit-band .btn-ghost:hover{background:#fff;color:var(--red-deep);}
+  @media (max-width:760px){.partners{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+  /* ---------- 页脚 ---------- */
+  footer{background:#231f1b;color:#d9cbbd;padding:46px 0 26px;font-size:13.5px;}
+  .foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:26px;}
+  footer h4{color:#fff2e2;font-size:14px;margin-bottom:10px;}
+  footer li{padding:4px 0;color:#b7a898;}
+  footer a:hover{color:var(--amber);}
+  .foot-brand{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .foot-brand .brand-mark{width:38px;height:38px;font-size:16px;box-shadow:none;}
+  .foot-brand .brand-name{color:#fff2e2;font-size:17px;}
+  .foot-note{font-size:12.5px;color:#9c8d7d;max-width:330px;line-height:1.8;}
+  .foot-bottom{
+    margin-top:28px;padding-top:16px;border-top:1px solid #3a342e;display:flex;flex-wrap:wrap;
+    gap:10px;justify-content:space-between;font-size:12.3px;color:#9c8d7d;
+  }
+  @media (max-width:820px){.foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}}
+  @media (max-width:520px){.foot-grid{grid-template-columns:minmax(0,1fr);}}
+
+  /* ---------- 弹窗 / Toast / 回顶 ---------- */
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(29,26,23,.55);display:none;place-items:center;z-index:100;padding:18px;
+  }
+  .modal-mask.on{display:grid;}
+  .modal{
+    background:var(--paper);border-radius:18px;max-width:520px;width:100%;max-height:86vh;overflow:auto;
+    padding:24px 26px;box-shadow:0 24px 60px rgba(0,0,0,.35);position:relative;
+  }
+  .modal h3{font-size:19px;margin-bottom:6px;color:var(--red-deep);}
+  .modal p{font-size:14px;color:var(--ink-soft);margin-bottom:10px;}
+  .modal .mclose{
+    position:absolute;right:14px;top:12px;border:0;background:transparent;font-size:20px;color:#9a8a7b;
+  }
+  .modal textarea,.modal input[type=text]{
+    width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;
+    font-size:14px;resize:vertical;outline:none;background:#fff;color:var(--ink);
+  }
+  .modal textarea:focus,.modal input:focus{border-color:var(--red);}
+  .modal .mfield{margin-bottom:12px;}
+  .modal label{font-size:13px;font-weight:700;display:block;margin-bottom:5px;}
+  .modal .mactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);background:#231f1b;color:#fff2e2;
+    padding:10px 20px;border-radius:99px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;
+    transition:opacity .22s,transform .22s;z-index:120;max-width:88vw;text-align:center;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0);}
+  #toTop{
+    position:fixed;right:18px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;
+    background:var(--red);color:#fff;font-size:18px;display:none;place-items:center;z-index:80;
+    box-shadow:0 8px 20px rgba(200,69,45,.4);
+  }
+  #toTop.on{display:grid;}
+  .hidden-item{display:none !important;}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="sticky-shell">
+  <div class="notice" role="region" aria-label="站内更新公告">
+    <div class="wrap">
+      <span class="notice-tag">官方发布</span>
+      <p>12 月新企划《弄堂口 2026》上线首批 6 支原创短片；「老卵方言小课堂」第二季开放投稿，报名截止 12 月 20 日。</p>
+      <a href="#submit">立即上传作品 →</a>
+    </div>
+  </div>
+
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="brand" href="#top" aria-label="老卵俱乐部官方网站首页">
+        <span class="brand-mark">卵</span>
+        <span>
+          <span class="brand-name">老卵俱乐部</span><br>
+          <span class="brand-sub">SHANGHAI STORY VIDEO</span>
+        </span>
+      </a>
+      <nav class="nav" id="mainNav" aria-label="主导航">
+        <a href="#videos">热门视频</a>
+        <a href="#topics">专题企划</a>
+        <a href="#about">关键词解析</a>
+        <a href="#authors">创作者</a>
+        <a href="#reviews">口碑评价</a>
+        <a href="#faq">帮助中心</a>
+      </nav>
+      <div class="head-tools">
+        <div class="search-box">
+          <label class="sr-only" for="q">站内搜索</label>
+          <input id="q" type="text" placeholder="搜索视频 / 创作者" autocomplete="off">
+          <button class="go" id="qBtn" aria-label="搜索">搜</button>
+        </div>
+        <button class="btn" id="submitBtn">投稿</button>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰</button>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main id="top">
+
+  <p class="search-feedback wrap" id="searchFeedback" role="status"></p>
+
+  <!-- S2 首屏 -->
+  <section class="hero wrap" aria-label="品牌首屏">
+    <div class="hero-head">
+      <span class="eyebrow">品牌官网 · 上海本土原创影像</span>
+      <h1><span class="hl">老卵俱乐部</span>：把上海弄堂的烟火气拍成高清视频</h1>
+      <p class="hero-lead">作为持续运营的城市文化视频品牌，我们以专业摄制与社区共创记录方言段子、街头故事与在地手艺，让真实、温暖的上海日常被更多人看见。</p>
+    </div>
+
+    <div class="hero-visual">
+      <svg viewBox="0 0 1200 514" role="img" aria-label="老卵俱乐部主视觉：黄昏弄堂口晾衣竹竿与远处高楼的城市剪影插画">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f6c98b"/>
+            <stop offset="55%" stop-color="#e2905a"/>
+            <stop offset="100%" stop-color="#b7492d"/>
+          </linearGradient>
+          <linearGradient id="lane" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6d4a36"/>
+            <stop offset="1" stop-color="#33241c"/>
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="514" fill="url(#sky)"/>
+        <circle cx="880" cy="150" r="72" fill="#ffe6ad" opacity=".92"/>
+        <g fill="#8a4127" opacity=".55">
+          <rect x="60" y="150" width="90" height="230"/>
+          <rect x="170" y="110" width="70" height="270"/>
+          <rect x="1010" y="130" width="80" height="250"/>
+          <rect x="1100" y="175" width="60" height="205"/>
+        </g>
+        <g fill="#5c3524">
+          <rect x="250" y="196" width="180" height="184"/>
+          <rect x="470" y="168" width="150" height="212"/>
+          <rect x="660" y="206" width="200" height="174"/>
+          <rect x="900" y="188" width="120" height="192"/>
+          <g fill="#f7d79a">
+            <rect x="272" y="222" width="24" height="30"/><rect x="316" y="222" width="24" height="30"/>
+            <rect x="360" y="222" width="24" height="30"/><rect x="272" y="278" width="24" height="30"/>
+            <rect x="492" y="196" width="22" height="28"/><rect x="540" y="196" width="22" height="28"/>
+            <rect x="588" y="196" width="22" height="28"/><rect x="682" y="234" width="26" height="30"/>
+            <rect x="734" y="234" width="26" height="30"/><rect x="786" y="234" width="26" height="30"/>
+            <rect x="926" y="214" width="22" height="28"/><rect x="968" y="214" width="22" height="28"/>
+          </g>
+        </g>
+        <rect x="0" y="380" width="1200" height="134" fill="url(#lane)"/>
+        <g stroke="#f2d3a5" stroke-width="3" opacity=".8">
+          <line x1="0" y1="330" x2="430" y2="330"/>
+          <line x1="430" y1="330" x2="430" y2="300"/>
+          <line x1="0" y1="358" x2="360" y2="358"/>
+        </g>
+        <g>
+          <rect x="120" y="330" width="230" height="9" fill="#3d2b20"/>
+          <rect x="150" y="339" width="34" height="46" fill="#e8c68a"/>
+          <rect x="196" y="339" width="28" height="40" fill="#c8a06a"/>
+          <rect x="240" y="339" width="40" height="52" fill="#f0d7ab"/>
+          <rect x="296" y="339" width="26" height="36" fill="#d9b27c"/>
+        </g>
+        <g fill="#2b1e17">
+          <ellipse cx="820" cy="430" rx="26" ry="9"/>
+          <circle cx="820" cy="378" r="16"/>
+          <rect x="806" y="394" width="28" height="34" rx="8"/>
+          <rect x="762" y="424" width="120" height="8" rx="4"/>
+        </g>
+        <text x="72" y="452" font-size="27" font-weight="800" fill="#ffe9c4" font-family="PingFang SC,Microsoft YaHei,sans-serif" opacity=".95">弄堂 · 黄昏 · 六点半</text>
+      </svg>
+      <div class="badge">本周主推 · <b>《三代人守着一只生煎锅》</b> 完整版 14 分钟</div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat"><span class="num">1,280<small>+</small></span><span class="lab">已发布原创视频</span></div>
+      <div class="stat"><span class="num">36.4<small>万</small></span><span class="lab">社区注册创作者</span></div>
+      <div class="stat"><span class="num">9,600<small>万</small></span><span class="lab">累计播放次数</span></div>
+    </div>
+
+    <div class="hero-intro">
+      <div class="intro-card">
+        <h2>关于老卵俱乐部</h2>
+        <p>老卵俱乐部是一个深耕上海本土文化的视频品牌与内容平台，官方网站集中呈现我们的原创纪录片、方言短剧、街头访谈与创作者社区。自成立以来，我们坚持高清实拍与真实叙事，与在地商户、非遗手艺人、青年导演共同运营可持续的城市影像内容生态。我们相信品质来自细节：一句地道上海话的语气、一锅生煎的起酥声、一条弄堂被夕阳照亮的十分钟，都值得被专业镜头认真记录。企业团队由导演、摄影、剪辑与社区运营组成，长期为品牌合作方提供定制短片与传播方案，也为普通用户提供投稿、比赛与培训的成长通道。我们把“用户至上”写进每一次选题会，也把“匠心”放进每一帧画面。</p>
+        <div class="hero-cta">
+          <a class="btn" href="#videos">观看精品内容</a>
+          <a class="btn btn-ghost" href="#authors">认识创作者</a>
+          <button class="btn btn-dark" id="shareHero">分享本页</button>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="mini-card">
+          <div class="t">官方正版 · 高清片源</div>
+          <div class="d">全部内容由老卵俱乐部官方发布，支持 1080P 与 4K 片源，拒绝搬运与二次剪辑。</div>
+        </div>
+        <div class="mini-card">
+          <div class="t">社区共创计划</div>
+          <div class="d">每月开放 30 个共创名额，入选者可获得拍摄指导与后期机房使用权。</div>
+        </div>
+        <div class="mini-card">
+          <div class="t">企业合作通道</div>
+          <div class="d">城市品牌、餐饮老字号、文旅机构可预约定制拍摄，7 个工作日内出方案。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3 视频区 -->
+  <section class="wrap" id="videos" aria-label="热门视频">
+    <div class="sec-head">
+      <div class="titles">
+        <span class="sec-kicker">HOT VIDEOS</span>
+        <h2>老卵俱乐部热门视频：一支重点长片与本周必看清单</h2>
+        <p class="desc">视频区按“一幅重点大图 + 文字列表”组织，重点条目配 16:9 原创封面，其余以文字索引呈现，便于快速浏览与检索。</p>
+      </div>
+      <a class="btn btn-ghost" href="#topics">查看全部企划</a>
+    </div>
+
+    <div class="video-layout" id="videoList">
+      <article class="feature">
+        <div class="thumb">
+          <svg viewBox="0 0 800 450" role="img" aria-label="生煎锅特写：铁锅里排满生煎，热气升腾，老师傅手持锅铲">
+            <rect width="800" height="450" fill="#3a2a20"/>
+            <circle cx="400" cy="250" r="196" fill="#5a3d2b"/>
+            <circle cx="400" cy="250" r="164" fill="#2a1c15"/>
+            <g>
+              <circle cx="336" cy="212" r="33" fill="#ecc48b"/><circle cx="404" cy="196" r="33" fill="#f2d19c"/>
+              <circle cx="470" cy="216" r="33" fill="#e6b97c"/><circle cx="356" cy="278" r="33" fill="#f2d19c"/>
+              <circle cx="426" cy="286" r="33" fill="#ecc48b"/><circle cx="492" cy="270" r="33" fill="#dfae70"/>
+              <circle cx="380" cy="340" r="33" fill="#e6b97c"/><circle cx="450" cy="346" r="33" fill="#f2d19c"/>
+            </g>
+            <g fill="#fff4dd" opacity=".5">
+              <ellipse cx="360" cy="140" rx="18" ry="34"/><ellipse cx="420" cy="118" rx="14" ry="40"/>
+              <ellipse cx="476" cy="142" rx="16" ry="32"/>
+            </g>
+            <g stroke="#c99a63" stroke-width="8" stroke-linecap="round">
+              <line x1="640" y1="120" x2="700" y2="300"/>
+              <line x1="662" y1="140" x2="716" y2="290"/>
+            </g>
+            <rect x="0" y="420" width="800" height="30" fill="#1d1510"/>
+            <text x="34" y="70" font-size="26" font-weight="800" fill="#f7dcae" font-family="PingFang SC,Microsoft YaHei,sans-serif">三代人 · 一只锅</text>
+          </svg>
+          <div class="play-dot"><span>▶</span></div>
+        </div>
+        <div class="body">
+          <div class="tag-row">
+            <span class="tag red">重点长片</span><span class="tag">在地文化</span><span class="tag green">美食烹饪</span>
+          </div>
+          <h3>《三代人守着一只生煎锅》：凌晨四点的面团与三十年的老手艺</h3>
+          <p class="sum">摄制组跟拍虹口一家开了三十一年的生煎铺，从凌晨四点和面到中午收档，记录三代人的手艺分工、街坊熟客的点单暗号，以及老店面对城市更新的真实选择。</p>
+          <div class="meta-row">
+            <span>作者：阿康拍上海</span><span class="dot"></span><span>14:26</span><span class="dot"></span>
+            <span>播放 82.6 万</span><span class="dot"></span><span>收藏 2.1 万</span>
+          </div>
+          <div class="action-row">
+            <button class="act-btn like-btn" data-count="6824"><span>♡</span> 点赞 <b>6824</b></button>
+            <button class="act-btn save-btn"><span>☆</span> 收藏</button>
+            <button class="act-btn copy-btn" data-title="《三代人守着一只生煎锅》">复制链接</button>
+            <button class="act-btn cmt-btn" data-target="《三代人守着一只生煎锅》">评论</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="vlist">
+        <article class="vitem">
+          <div class="vnum">01</div>
+          <div>
+            <h4>《老卵方言小课堂》第 12 课：上海话里那些骂人不带脏字的说法</h4>
+            <div class="vsum">用情景短剧拆解方言中的语气层级，配套字幕与发音标注，适合新上海人入门。</div>
+            <div class="vmeta"><span>讲师大黄</span><span>08:12</span><span>播放 51.2 万</span></div>
+          </div>
+        </article>
+        <article class="vitem">
+          <div class="vnum">02</div>
+          <div>
+            <h4>《跟着 46 路走一遍》：一条公交线串起的七个街角故事</h4>
+            <div class="vsum">城市探索系列，沿途采访菜场摊主、修表匠与放学的学生，记录车厢里的日常切片。</div>
+            <div class="vmeta"><span>小毛摄影师</span><span>21:40</span><span>播放 39.8 万</span></div>
+          </div>
+        </article>
+        <article class="vitem">
+          <div class="vnum">03</div>
+          <div>
+            <h4>《一把剪刀四十年》：老弄堂理发店的最后一位师傅</h4>
+            <div class="vsum">人物访谈 + 手部特写，讲述理发椅、价目牌和回头客之间四十年的默契。</div>
+            <div class="vmeta"><span>阿康拍上海</span><span>11:05</span><span>播放 33.4 万</span></div>
+          </div>
+        </article>
+        <article class="vitem">
+          <div class="vnum">04</div>
+          <div>
+            <h4>《弄堂口的修鞋摊》：五元一次，他修了三十年的鞋</h4>
+            <div class="vsum">治愈影像方向，长镜头记录手摇缝鞋机的节奏，配上街坊的口述。</div>
+            <div class="vmeta"><span>小毛摄影师</span><span>07:58</span><span>播放 27.6 万</span></div>
+          </div>
+        </article>
+        <article class="vitem">
+          <div class="vnum">05</div>
+          <div>
+            <h4>《我为石库门拍 4K 空镜》：摄影师的十年素材档案</h4>
+            <div class="vsum">创作幕后分享，讲解机位、光线与素材归档方法，附可下载的调色参数表。</div>
+            <div class="vmeta"><span>老周剪辑室</span><span>16:33</span><span>播放 24.1 万</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4 专题 -->
+  <section class="alt-bg" id="topics" aria-label="专题企划">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="titles">
+          <span class="sec-kicker">SERIES &amp; PLANS</span>
+          <h2>专题企划：老卵俱乐部的三组长线内容</h2>
+          <p class="desc">每个专题由固定创作者团队持续更新，从选题、拍摄到剪辑均由官方内容组审核，保证专业品质与在地真实性。</p>
+        </div>
+      </div>
+      <div class="topic-grid">
+        <article class="topic-card">
+          <div class="timg">
+            <svg viewBox="0 0 480 270" role="img" aria-label="弄堂口 2026 专题封面：石库门门头与门口竹椅的线描插画">
+              <rect width="480" height="270" fill="#f3dcc0"/>
+              <g fill="#c8452d">
+                <rect x="86" y="88" width="308" height="150" rx="6"/>
+              </g>
+              <g fill="#fdf6ee">
+                <rect x="112" y="118" width="70" height="120" rx="4"/>
+                <rect x="298" y="118" width="70" height="120" rx="4"/>
+                <path d="M196 238v-60a44 44 0 0 1 88 0v60z"/>
+              </g>
+              <g stroke="#8b3a20" stroke-width="7" fill="none">
+                <path d="M70 88h340"/><path d="M86 60h308"/>
+              </g>
+              <g fill="#6b6a3a">
+                <rect x="330" y="206" width="46" height="7" rx="3"/>
+                <rect x="334" y="213" width="6" height="24"/>
+                <rect x="366" y="213" width="6" height="24"/>
+              </g>
+              <circle cx="256" cy="150" r="15" fill="#e2a12b"/>
+            </svg>
+          </div>
+          <span class="status hot">更新中 · 已上线 6 集</span>
+          <h3>专题一：《弄堂口 2026》城市记忆影像志</h3>
+          <p class="tdesc">用一年时间记录十二个即将改造的街角，保留口述史与空间原貌。</p>
+          <ul>
+            <li>第 6 集《老虎窗下的裁缝铺》已发布</li>
+            <li>第 7 集《最后一班烟纸店》筹备中</li>
+            <li>开放 10 个街角线索征集名额</li>
+          </ul>
+        </article>
+
+        <article class="topic-card">
+          <span class="status">长期企划 · 每周更新</span>
+          <h3>专题二：《老卵方言小课堂》第二季</h3>
+          <p class="tdesc">方言教学短剧，每集 6-10 分钟，配套发音标注与使用场景解析。</p>
+          <ul>
+            <li>第 11 课《买菜砍价的十个句式》</li>
+            <li>第 12 课《骂人不带脏字的说法》</li>
+            <li>第 13 课《弄堂里的打招呼方式》</li>
+          </ul>
+          <div class="timg">
+            <svg viewBox="0 0 480 270" role="img" aria-label="方言小课堂专题封面：黑板与粉笔字“讲讲上海话”的图形">
+              <rect width="480" height="270" fill="#3f5a52"/>
+              <rect x="60" y="46" width="360" height="178" rx="8" fill="#2f443e" stroke="#c9a06a" stroke-width="7"/>
+              <g fill="#f0e6cf" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+                <text x="96" y="118" font-size="34" font-weight="800">讲讲上海话</text>
+                <text x="96" y="172" font-size="20">十二节课 · 情景短剧 · 发音标注</text>
+              </g>
+              <circle cx="392" cy="192" r="12" fill="#e2a12b"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="topic-card">
+          <div class="timg">
+            <svg viewBox="0 0 480 270" role="img" aria-label="创作者共创计划封面：多机位拍摄现场与灯架简笔图形">
+              <rect width="480" height="270" fill="#f8ded6"/>
+              <g fill="#a3331f">
+                <rect x="58" y="98" width="128" height="94" rx="10"/>
+                <path d="M196 118l58-30v92l-58-30z"/>
+              </g>
+              <g stroke="#6b6a3a" stroke-width="6" stroke-linecap="round">
+                <line x1="318" y1="70" x2="318" y2="214"/>
+                <line x1="286" y1="70" x2="350" y2="70"/>
+                <path d="M300 70l-14-22h64l-14 22"/>
+              </g>
+              <g fill="#e2a12b">
+                <circle cx="398" cy="112" r="22"/>
+              </g>
+              <text x="360" y="222" font-size="18" font-weight="800" fill="#a3331f" font-family="PingFang SC,Microsoft YaHei,sans-serif">共创</text>
+            </svg>
+          </div>
+          <span class="status hot">报名中 · 截止 12/20</span>
+          <h3>专题三：《老卵共创计划》创作者扶持企划</h3>
+          <p class="tdesc">面向青年导演与摄影爱好者，提供拍摄设备、场地与后期支持。</p>
+          <ul>
+            <li>每月 30 个共创名额，含 3 天机房使用权</li>
+            <li>导师陪跑：从脚本到成片的四次复盘</li>
+            <li>优秀作品进入官方精品内容推荐位</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5 关键词解析（深度解析） -->
+  <section id="about" aria-label="关键词深度解析">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="titles">
+          <span class="sec-kicker">DEEP DIVE</span>
+          <h2>什么是“老卵俱乐部”？一个视频品牌的文化坐标</h2>
+          <p class="desc">这一部分从品牌名、内容方法与社区机制三个维度，完整解释老卵俱乐部的定位，也回答新用户最常见的疑问。</p>
+        </div>
+      </div>
+      <div class="deep-grid">
+        <div class="deep-body">
+          <h3>一、名字从哪里来：一句上海话，一种精神气质</h3>
+          <p>“老卵”在上海话里带着强烈的语气色彩，既可以是熟人之间不服输的打趣，也可以是一种把事做到底的倔强。我们把它用作品牌名，并不是为了制造噱头，而是想保留上海人日常表达里那种直率、有担当、不装的劲头。老卵俱乐部官方网站上的所有内容，都围绕这种精神展开：拍一个修鞋匠，就把他三十年的手艺讲透；拍一家生煎铺，就跟到凌晨四点的面团发酵。品牌不做夸张滤镜，不编造冲突，把镜头交给真实的人和真实的街巷。</p>
+          <p>从视觉上，我们希望观众在打开的瞬间就能感到温度。砖红、琥珀黄与米白构成的主色，对应石库门红砖、老式路灯与灶台蒸汽；版式上既有杂志式的标题排布，也有社区式的清单与评论，形成品牌与用户共同书写的层次。作为一家持续运营的企业，我们把品牌故事、企业动态与官方发布都归档在官网，方便合作方与用户查阅。</p>
+
+          <h3>二、内容方法：高清实拍、专业班底与长期主义</h3>
+          <p>老卵俱乐部的内容生产遵循三条方法。第一是高清实拍：主力机型全程 4K 采集，成片输出 1080P 与 4K 双版本，街道环境音单独录制，尽量保留现场的空间声。第二是专业班底：每支长片配备导演、摄影、录音与后期，重要选题设学术顾问，邀请地方志研究者与民俗学者参与审看，避免在地文化被误读。第三是长期主义：热门视频不是目标，可被反复观看的精品内容才是。我们给每个专题设年度排期，允许一支片子做三个月，也不允许为了流量牺牲叙事完整性。</p>
+          <p>内容谱系上，平台分为六类：城市探索、人物访谈、方言短剧、美食烹饪、创作幕后与治愈影像。每类都有固定的创作者团队与审核标准，标签体系统一，便于用户按兴趣筛选。我们也为企业客户提供定制短片服务，从选题到传播全链路交付，但商业合作内容会被明确标注，与原创内容分区展示。</p>
+
+          <h3>三、社区机制：创作者、投稿与口碑如何形成正循环</h3>
+          <p>视频品牌的活力来自社区。老卵俱乐部目前有 36.4 万注册创作者，其中约 1200 位保持月度更新。社区采用“投稿—互评—官方推荐”的三段机制：用户通过官网投稿入口上传作品，系统自动生成作品页；同一垂类的创作者之间进行互评，互评数量与质量会影响推荐权重；官方内容组每周评选一次，入选作品进入精品内容池，并获得首页曝光与创作激励。为了防止劣质搬运，平台设置原创声明与版权投诉通道，所有官方发布内容均标注正版来源。</p>
+          <p>口碑来自稳定体验。我们坚持用户至上：评论区保留不同意见，举报 24 小时内响应，创作者申诉有明确时限。过去一年，社区共举办 6 场比赛与 4 次线下看片会，报名人数从最初的 200 人增长到 1800 人。这些数字不是装饰，而是品牌与用户共同成长的记录。我们相信一个值得信赖的平台，既要有一流的作品，也要有清晰的规则和温暖的陪伴。</p>
+
+          <h3>四、面向未来：垂直领域的行业领先与多元表达</h3>
+          <p>城市文化视频仍是高度垂直的领域，老卵俱乐部希望在这个垂直领域里做到行业领先，却不把“领先”理解为规模第一。我们更看重三件事：内容是否经得起时间检验，创作者是否能稳定获得回报，社区是否保持包容与多元。2026 年，品牌将启动城市影像档案计划，把历年素材整理成可检索的公共档案，向研究者与教育机构开放申请；同时扩大方言保护项目，邀请更多年轻创作者用新的影像语言讲述在地文化。</p>
+          <p>对企业合作方，我们提供品牌故事片、门店纪录短片与联名企划三种合作形式，流程透明、报价公开。对普通用户，官网的投稿、比赛、报名与下载入口全年开放，攻略与创作灵感栏目持续更新。老卵俱乐部相信，真实本身就有力量；把真实拍好，就是我们的社会责任。</p>
+        </div>
+
+        <aside class="deep-aside">
+          <div class="aside-img">
+            <svg viewBox="0 0 400 300" role="img" aria-label="品牌档案卡片：老式摄像机与胶片盘的手绘图形">
+              <rect width="400" height="300" fill="#2b1e17"/>
+              <g fill="#e2a12b">
+                <circle cx="126" cy="140" r="52"/><circle cx="126" cy="140" r="20" fill="#2b1e17"/>
+              </g>
+              <g fill="#c9a06a">
+                <rect x="180" y="104" width="150" height="100" rx="12"/>
+              </g>
+              <circle cx="290" cy="154" r="30" fill="#2b1e17"/>
+              <circle cx="290" cy="154" r="14" fill="#f7dcae"/>
+              <g stroke="#c9a06a" stroke-width="6" stroke-linecap="round">
+                <line x1="204" y1="84" x2="236" y2="84"/><line x1="204" y1="224" x2="236" y2="224"/>
+              </g>
+              <text x="40" y="264" font-size="20" font-weight="800" fill="#f7dcae" font-family="PingFang SC,Microsoft YaHei,sans-serif">STORY ARCHIVE · 2015—2026</text>
+            </svg>
+          </div>
+          <h4>品牌档案速览</h4>
+          <ul>
+            <li><b>成立时间：</b>2015 年，上海</li>
+            <li><b>内容垂类：</b>城市文化 / 人物 / 美食 / 方言</li>
+            <li><b>主力画质：</b>4K 采集，1080P 与 4K 输出</li>
+            <li><b>更新频率：</b>每周 3-5 支正片</li>
+            <li><b>社区规模：</b>36.4 万注册创作者</li>
+            <li><b>版权策略：</b>原创声明 + 官方正版标识</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6 创作者（双列简介） -->
+  <section class="alt-bg" id="authors" aria-label="创作者矩阵">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="titles">
+          <span class="sec-kicker">CREATORS</span>
+          <h2>创作者矩阵：六位长期记录上海的影像伙伴</h2>
+          <p class="desc">他们来自不同背景，有纪录片导演、摄影记者、方言讲师，也有从社区投稿成长起来的青年创作者。</p>
+        </div>
+      </div>
+      <div class="author-grid">
+        <article class="author">
+          <div class="avatar a1" aria-hidden="true">康</div>
+          <div>
+            <h3>阿康拍上海 <span class="field">人物访谈</span></h3>
+            <div class="nums"><span>作品 186</span><span>粉丝 12.8 万</span></div>
+            <p class="bio">前报纸摄影记者，转型纪录片导演八年。擅长用长时间跟拍建立人物信任，代表作《三代人守着一只生煎锅》获得平台年度口碑第一。习惯用固定镜头与自然光，坚持不做摆拍，认为被拍者忘记镜头的那一刻才是真正的开始。</p>
+            <button class="a-open" data-author="阿康拍上海">查看合作方式</button>
+          </div>
+        </article>
+        <article class="author">
+          <div class="avatar a2" aria-hidden="true">毛</div>
+          <div>
+            <h3>小毛摄影师 <span class="field">城市探索</span></h3>
+            <div class="nums"><span>作品 143</span><span>粉丝 9.6 万</span></div>
+            <p class="bio">土生土长的虹口人，做过公交售票员，后来靠一台二手相机开始拍街。擅长把公共交通、菜场与街角拍成连续的城市切片，作品节奏舒缓，旁白克制。近两年专注老弄堂口述史采集，已整理超过 200 段录音素材。</p>
+            <button class="a-open" data-author="小毛摄影师">查看合作方式</button>
+          </div>
+        </article>
+        <article class="author">
+          <div class="avatar a3" aria-hidden="true">黄</div>
+          <div>
+            <h3>讲师大黄 <span class="field">方言短剧</span></h3>
+            <div class="nums"><span>作品 97</span><span>粉丝 8.1 万</span></div>
+            <p class="bio">语言学者出身，长期研究吴语方言的语用与语气。在平台上主持《老卵方言小课堂》，把复杂语法拆成生活场景，让新上海人也能跟上街坊对话。讲课风格直白、不回避俚语，每集附发音标注与文字稿，被多所学校引用为方言课辅助材料。</p>
+            <button class="a-open" data-author="讲师大黄">查看合作方式</button>
+          </div>
+        </article>
+        <article class="author">
+          <div class="avatar a4" aria-hidden="true">周</div>
+          <div>
+            <h3>老周剪辑室 <span class="field">创作幕后</span></h3>
+            <div class="nums"><span>作品 112</span><span>粉丝 6.4 万</span></div>
+            <p class="bio">后期剪辑师，从业十四年，早年在广告公司剪 MV，如今专注纪录片节奏与声音设计。在平台分享剪辑思路、调色参数与素材归档方法，主张“少用转场，多留呼吸”。他整理的街拍空镜素材库，已成为社区新人最常下载的资源之一。</p>
+            <button class="a-open" data-author="老周剪辑室">查看合作方式</button>
+          </div>
+        </article>
+        <article class="author">
+          <div class="avatar a5" aria-hidden="true">芳</div>
+          <div>
+            <h3>芳姐美食档 <span class="field">美食烹饪</span></h3>
+            <div class="nums"><span>作品 205</span><span>粉丝 11.2 万</span></div>
+            <p class="bio">家里三代做本帮菜，自己开过八年小饭馆。视频以灶台实拍为主，讲清火候、糖色与刀工，不搞夸张音效。她的家常菜系列强调“厨房里的容错率”，常提醒新手哪一步失手也能救回来，因此被观众称为最不容易翻车的美食频道。</p>
+            <button class="a-open" data-author="芳姐美食档">查看合作方式</button>
+          </div>
+        </article>
+        <article class="author">
+          <div class="avatar a6" aria-hidden="true">林</div>
+          <div>
+            <h3>林间慢镜头 <span class="field">治愈影像</span></h3>
+            <div class="nums"><span>作品 74</span><span>粉丝 5.3 万</span></div>
+            <p class="bio">从社区投稿成长起来的青年创作者，白天在书店上班，周末拍城市里的安静角落。作品多为一镜到底的慢节奏短片，记录清晨的公园、雨后的天井和开门的早餐店。她相信温和的影像也能留住人，是平台新人榜连续三季入选者。</p>
+            <button class="a-open" data-author="林间慢镜头">查看合作方式</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6续 评论 + 榜单 + 动态 -->
+  <section id="reviews" aria-label="用户评价与品牌动态">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="titles">
+          <span class="sec-kicker">VOICES</span>
+          <h2>口碑与动态：观众、榜单与官方更新</h2>
+          <p class="desc">评论采用双列短评与评分摘要组合，榜单与动态则以紧凑列表呈现，方便快速了解平台当前状态。</p>
+        </div>
+      </div>
+
+      <div class="cscore">
+        <div class="big">4.8</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="sdesc">综合 12,684 条用户评分 · 内容真实性 4.9 / 画质清晰度 4.8 / 社区氛围 4.7</div>
+        </div>
+      </div>
+
+      <div class="comment-cols">
+        <article class="comment">
+          <div class="chead"><span class="cavatar a1">李</span><span class="cname">李阿姨的老邻居</span><span class="ctime">12-01</span></div>
+          <p>看了生煎那期，想起小时候我爸早上六点去买两客，回来还是烫的。片子没有煽情，但拍到师傅翻锅那一下，我眼泪下来了。希望多拍这种不喊口号的。</p>
+          <div class="cmeta"><span>有用 236</span><span>回复 18</span></div>
+        </article>
+        <article class="comment">
+          <div class="chead"><span class="cavatar a3">M</span><span class="cname">Mike 在徐汇</span><span class="ctime">11-30</span></div>
+          <p>作为新上海人，方言小课堂真的救我。字幕和发音标注做得很细，买菜砍价那集现场实测成功。唯一建议是能不能出文字版讲义，方便打印。</p>
+          <div class="cmeta"><span>有用 194</span><span>回复 12</span></div>
+        </article>
+        <article class="comment">
+          <div class="chead"><span class="cavatar a4">剪</span><span class="cname">剪辑学徒小周</span><span class="ctime">11-29</span></div>
+          <p>老周的空镜素材库我已经下载三轮了，调色参数直接能用在项目里。说实话，这种愿意把方法讲透的创作者不多，平台能把他留在精品池是有眼光的。</p>
+          <div class="cmeta"><span>有用 168</span><span>回复 9</span></div>
+        </article>
+        <article class="comment">
+          <div class="chead"><span class="cavatar a2">熊</span><span class="cname">假装路过的熊</span><span class="ctime">11-28</span></div>
+          <p>提个真实意见：部分老片子的音量不统一，外放时人声偏小。已通过反馈弹窗提了，第二天收到回复说在重制音频。这个响应速度，我给四星半。</p>
+          <div class="cmeta"><span>有用 141</span><span>回复 22</span></div>
+        </article>
+        <article class="comment">
+          <div class="chead"><span class="cavatar a6">林</span><span class="cname">林间来信</span><span class="ctime">11-27</span></div>
+          <p>投稿三次，第一次被退稿说节奏太散，第二次收到编辑手写意见，第三次进了新人榜。这个过程很不“爽文”，但确实让我学会了剪片子。</p>
+          <div class="cmeta"><span>有用 307</span><span>回复 41</span></div>
+        </article>
+        <article class="comment">
+          <div class="chead"><span class="cavatar a5">王</span><span class="cname">王家姆妈</span><span class="ctime">11-26</span></div>
+          <p>芳姐教的红烧肉我照着做了三次，第三次终于不苦了。她讲糖色那段特别实在，说火大了就重来，不要硬救。这种话只有真正下过厨的人才讲得出来。</p>
+          <div class="cmeta"><span>有用 128</span><span>回复 7</span></div>
+        </article>
+        <article class="comment">
+          <div class="chead"><span class="cavatar a1">外</span><span class="cname">外地来的摄影师</span><span class="ctime">11-25</span></div>
+          <p>来上海出差三天，靠这个平台的地图企划找到七个拍摄点，全部免费且好进。要是有线下看片会就更好了，想认识一下本地同行。</p>
+          <div class="cmeta"><span>有用 88</span><span>回复 5</span></div>
+        </article>
+      </div>
+
+      <div class="two-col" style="margin-top:26px;">
+        <div class="rank-card">
+          <h3>本周热度榜 <span>WEEK 49</span></h3>
+          <div class="rank-row"><span class="rno">1</span><div><div class="rname">三代人守着一只生煎锅</div><div class="rsub">阿康拍上海 · 长片</div></div><span class="rval">82.6 万播</span></div>
+          <div class="rank-row"><span class="rno">2</span><div><div class="rname">老卵方言小课堂 第 12 课</div><div class="rsub">讲师大黄 · 短剧</div></div><span class="rval">51.2 万播</span></div>
+          <div class="rank-row"><span class="rno">3</span><div><div class="rname">跟着 46 路走一遍</div><div class="rsub">小毛摄影师 · 城市探索</div></div><span class="rval">39.8 万播</span></div>
+          <div class="rank-row"><span class="rno">4</span><div><div class="rname">一把剪刀四十年</div><div class="rsub">阿康拍上海 · 访谈</div></div><span class="rval">33.4 万播</span></div>
+          <div class="rank-row"><span class="rno">5</span><div><div class="rname">红烧肉的三次翻车</div><div class="rsub">芳姐美食档 · 美食</div></div><span class="rval">29.7 万播</span></div>
+          <div class="rank-row"><span class="rno">6</span><div><div class="rname">雨后的天井，四分钟</div><div class="rsub">林间慢镜头 · 治愈</div></div><span class="rval">18.3 万播</span></div>
+        </div>
+        <div class="news-card">
+          <h3>企业动态 <span>官方发布</span></h3>
+          <div class="news-item">
+            <div class="nd">2026-11-28</div>
+            <div class="nt">《弄堂口 2026》第六集上线</div>
+            <div class="nx">新增字幕配音双版本，同步开放街角线索征集。</div>
+          </div>
+          <div class="news-item">
+            <div class="nd">2026-11-20</div>
+            <div class="nt">创作激励计划第三期结算完成</div>
+            <div class="nx">本期共 142 位创作者获得激励，单笔最高 8000 元。</div>
+          </div>
+          <div class="news-item">
+            <div class="nd">2026-11-12</div>
+            <div class="nt">官网视频播放器升级</div>
+            <div class="nx">支持 4K 片源切换与倍速记忆，加载速度提升约 40%。</div>
+          </div>
+          <div class="news-item">
+            <div class="nd">2026-10-30</div>
+            <div class="nt">与三家本地文化机构达成内容合作</div>
+            <div class="nx">将共同开发城市影像档案与方言保护课程。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7 辅助：合作 + FAQ + 投稿 -->
+  <section class="alt-bg" id="faq" aria-label="帮助与投稿">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="titles">
+          <span class="sec-kicker">SUPPORT &amp; JOIN</span>
+          <h2>合作伙伴、常见问题与投稿入口</h2>
+          <p class="desc">无论是品牌合作、内容投稿还是使用疑问，都可以在这里找到官方说明。所有回复以官网公告为准。</p>
+        </div>
+      </div>
+
+      <div class="partners" aria-label="合作品牌">
+        <div class="partner">城市影像档案馆<small>内容共建</small></div>
+        <div class="partner">弄堂书店联盟<small>线下放映</small></div>
+        <div class="partner">本帮菜老字号协会<small>美食企划</small></div>
+        <div class="partner">青年导演工作坊<small>人才培养</small></div>
+      </div>
+
+      <div class="faq-grid" style="margin-top:26px;">
+        <details>
+          <summary>老卵俱乐部的视频可以商用吗？</summary>
+          <div class="faq-body">官网所有原创视频版权归品牌与创作者共同所有，个人学习、评论引用可直接使用并注明出处；商业用途、二次剪辑与公开放映需通过合作通道提交申请，我们会在 3 个工作日内答复。</div>
+        </details>
+        <details>
+          <summary>投稿需要什么条件？审核要多久？</summary>
+          <div class="faq-body">年满 16 周岁、作品为本人原创即可投稿，题材不限但需与城市生活、人文记录相关。画质建议 1080P 以上。审核周期通常为 7 个工作日，节假日顺延，结果会通过站内信通知。</div>
+        </details>
+        <details>
+          <summary>“老卵方言小课堂”有文字版讲义吗？</summary>
+          <div class="faq-body">有。每集上线后 48 小时内，讲义会在视频页的下载入口更新，包含发音标注、例句与使用场景说明，支持 PDF 下载，供个人学习与非商业教学使用。</div>
+        </details>
+        <details>
+          <summary>如何参加共创计划与比赛？</summary>
+          <div class="faq-body">在官网投稿入口选择“参加共创计划”并提交作品与拍摄计划，通过初筛后会收到导师面谈邀约。比赛报名以公告条与企划页发布的时间为准，通常每年 4 月与 10 月各一场。</div>
+        </details>
+        <details>
+          <summary>发现搬运或侵权内容怎么处理？</summary>
+          <div class="faq-body">可在对应视频页点击举报并选择“侵权/搬运”，或通过联系邮箱提交权属证明。平台承诺 24 小时内响应，核实后立即下架并记录账号违规，重复违规将限制投稿权限。</div>
+        </details>
+        <details>
+          <summary>企业合作有哪些形式与流程？</summary>
+          <div class="faq-body">目前提供品牌故事片、门店纪录短片与联名企划三种形式。流程为：需求沟通 → 选题与脚本 → 报价确认 → 拍摄制作 → 交付与传播建议。商业内容均标注合作标识，与原创内容分区展示。</div>
+        </details>
+      </div>
+
+      <div class="submit-band" id="submit">
+        <div>
+          <h3>把你的上海故事上传到老卵俱乐部</h3>
+          <p>我们长期征集城市探索、人物访谈与治愈影像作品。入选作品将进入官方精品内容池，获得首页推荐、创作激励与线下放映机会。</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn" id="submitBtn2">我要投稿</button>
+          <button class="btn btn-ghost" id="feedbackBtn">问题反馈</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <span class="brand-mark" aria-hidden="true">卵</span>
+          <span class="brand-name">老卵俱乐部</span>
+        </div>
+        <p class="foot-note">老卵俱乐部官方网站 · 专注上海本土文化的原创视频品牌。我们以高清实拍与专业制作，持续记录城市里的真实日常，为创作者与企业搭建值得信赖的内容生态。</p>
+      </div>
+      <div>
+        <h4>内容板块</h4>
+        <ul>
+          <li><a href="#videos">热门视频</a></li>
+          <li><a href="#topics">专题企划</a></li>
+          <li><a href="#authors">创作者矩阵</a></li>
+          <li><a href="#reviews">口碑评价</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于品牌</h4>
+        <ul>
+          <li><a href="#about">关键词解析</a></li>
+          <li><a href="#reviews">企业动态</a></li>
+          <li><a href="#faq">合作与帮助</a></li>
+          <li><a href="#submit">投稿入口</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li>合作邮箱：brand@laoluan.studio</li>
+          <li>投稿咨询：creator@laoluan.studio</li>
+          <li>工作时间：周一至周五 10:00-19:00</li>
+          <li>办公地址：上海市虹口区某创意园区 3 号楼</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2015—2026 老卵俱乐部 版权所有 · 持续运营中</span>
+      <span>沪ICP备2026000000号-1 · 网络文化经营许可证 · 官方正版内容标识</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 弹窗 -->
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="mclose" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">弹窗</h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 搜索反馈与筛选 */
+  var q = document.getElementById('q');
+  var qBtn = document.getElementById('qBtn');
+  var feedback = document.getElementById('searchFeedback');
+  var videoItems = Array.prototype.slice.call(document.querySelectorAll('.vitem'));
+
+  function doSearch(){
+    var kw = (q.value || '').trim();
+    if(!kw){
+      feedback.classList.remove('on');
+      videoItems.forEach(function(it){ it.classList.remove('hidden-item'); });
+      toast('请输入关键词后再搜索');
+      return;
+    }
+    var hit = 0;
+    videoItems.forEach(function(it){
+      var text = it.textContent || '';
+      var match = text.indexOf(kw) > -1;
+      it.classList.toggle('hidden-item', !match);
+      if(match) hit++;
+    });
+    feedback.textContent = '搜索“' + kw + '”：在热门视频清单中找到 ' + hit + ' 条相关内容' + (hit === 0 ? '，试试“方言”“生煎”“弄堂”' : '，已为你高亮显示');
+    feedback.classList.add('on');
+    if(hit > 0){
+      document.getElementById('videos').scrollIntoView({behavior:'smooth', block:'start'});
+      toast('已筛选 ' + hit + ' 条结果');
+    } else {
+      toast('暂无直接匹配，可换个关键词');
+    }
+  }
+  qBtn.addEventListener('click', doSearch);
+  q.addEventListener('keydown', function(e){ if(e.key === 'Enter') doSearch(); });
+
+  /* 点赞 / 收藏 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var b = btn.querySelector('b');
+      var n = parseInt(btn.getAttribute('data-count'), 10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        n -= 1;
+        btn.querySelector('span').textContent = '♡';
+        toast('已取消点赞');
+      } else {
+        btn.classList.add('liked');
+        n += 1;
+        btn.querySelector('span').textContent = '♥';
+        toast('感谢你的点赞');
+      }
+      btn.setAttribute('data-count', n);
+      b.textContent = n;
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('saved');
+      btn.querySelector('span').textContent = on ? '★' : '☆';
+      toast(on ? '已收藏到个人片单' : '已取消收藏');
+    });
+  });
+
+  /* 弹窗通用 */
+  var mask = document.getElementById('modalMask');
+  var mTitle = document.getElementById('modalTitle');
+  var mBody = document.getElementById('modalBody');
+  function openModal(title, html){
+    mTitle.textContent = title;
+    mBody.innerHTML = html;
+    mask.classList.add('on');
+  }
+  function closeModal(){ mask.classList.remove('on'); }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  /* 复制链接 */
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var title = btn.getAttribute('data-title') || '老卵俱乐部视频';
+      var text = title + ' —— 来自老卵俱乐部官方网站';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          toast('链接已复制，可分享给朋友');
+        }).catch(function(){
+          toast('复制失败，请手动选中链接');
+        });
+      } else {
+        toast('当前环境不支持自动复制');
+      }
+    });
+  });
+
+  /* 分享弹窗 */
+  document.getElementById('shareHero').addEventListener('click', function(){
+    openModal('分享老卵俱乐部官方网站', 
+      '<p>把这份上海影像清单分享给朋友，一起看见真实的城市日常。</p>' +
+      '<div class="mactions">' +
+      '<button class="btn" data-share="微信">微信</button>' +
+      '<button class="btn btn-dark" data-share="微博">微博</button>' +
+      '<button class="btn btn-ghost" data-share="QQ">QQ</button>' +
+      '<button class="btn btn-ghost" data-share="复制">复制分享文案</button>' +
+      '</div>');
+  });
+
+  /* 评论弹窗 */
+  document.querySelectorAll('.cmt-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var t = btn.getAttribute('data-target') || '本期视频';
+      openModal('评论：' + t,
+        '<p>说点具体的——哪一帧、哪句台词打动了你？</p>' +
+        '<div class="mfield"><label for="cmtText">你的评论</label>' +
+        '<textarea id="cmtText" rows="4" placeholder="写下你的观看感受，友善交流，拒绝剧透与攻击"></textarea></div>' +
+        '<div class="mactions"><button class="btn" id="cmtSend">发布评论</button>' +
+        '<button class="btn btn-ghost" id="cmtCancel">取消</button></div>');
+      document.getElementById('cmtCancel').addEventListener('click', closeModal);
+      document.getElementById('cmtSend').addEventListener('click', function(){
+        var v = document.getElementById('cmtText').value.trim();
+        if(!v){ toast('评论不能为空'); return; }
+        closeModal();
+        toast('评论已提交，审核后展示');
+      });
+    });
+  });
+
+  /* 作者信息弹窗 */
+  document.querySelectorAll('.a-open').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var name = btn.getAttribute('data-author');
+      openModal('与 ' + name + ' 合作',
+        '<p>' + name + ' 是老卵俱乐部签约创作者，支持品牌定制短片、线下分享与课程合作。</p>' +
+        '<div class="mfield"><label for="coMail">联系邮箱</label>' +
+        '<input id="coMail" type="text" placeholder="you@example.com"></div>' +
+        '<div class="mfield"><label for="coNote">合作简述</label>' +
+        '<textarea id="coNote" rows="3" placeholder="说明需求、预算区间与期望档期"></textarea></div>' +
+        '<div class="mactions"><button class="btn" id="coSend">提交合作意向</button>' +
+        '<button class="btn btn-ghost" id="coCancel">取消</button></div>');
+      document.getElementById('coCancel').addEventListener('click', closeModal);
+      document.getElementById('coSend').addEventListener('click', function(){
+        var m = document.getElementById('coMail').value.trim();
+        if(!m || m.indexOf('@') < 0){ toast('请填写有效的联系邮箱'); return; }
+        closeModal();
+        toast('合作意向已提交，编辑将在 3 个工作日内联系你');
+      });
+    });
+  });
+
+  /* 投稿弹窗 */
+  function openSubmit(){
+    openModal('投稿到老卵俱乐部',
+      '<p>作品需为本人原创，建议 1080P 以上画质。审核周期约 7 个工作日。</p>' +
+      '<div class="mfield"><label for="subTitle">作品标题</label>' +
+      '<input id="subTitle" type="text" placeholder="例如：弄堂口的清晨六点"></div>' +
+      '<div class="mfield"><label for="subType">作品类型</label>' +
+      '<select id="subType" style="width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid #e3d2c0;background:#fff;font-family:inherit;font-size:14px;">' +
+      '<option>城市探索</option><option>人物访谈</option><option>方言短剧</option>' +
+      '<option>美食烹饪</option><option>创作幕后</option><option>治愈影像</option></select></div>' +
+      '<div class="mfield"><label for="subLink">作品链接或素材说明</label>' +
+      '<textarea id="subLink" rows="3" placeholder="填入可访问的链接，或说明素材存放方式"></textarea></div>' +
+      '<div class="mactions"><button class="btn" id="subSend">提交作品</button>' +
+      '<button class="btn btn-ghost" id="subCancel">取消</button></div>');
+    document.getElementById('subCancel').addEventListener('click', closeModal);
+    document.getElementById('subSend').addEventListener('click', function(){
+      var t = document.getElementById('subTitle').value.trim();
+      var l = document.getElementById('subLink').value.trim();
+      if(!t || !l){ toast('请填写标题与素材说明'); return; }
+      closeModal();
+      toast('投稿已提交，请留意站内信通知');
+    });
+  }
+  document.getElementById('submitBtn').addEventListener('click', openSubmit);
+  document.getElementById('submitBtn2').addEventListener('click', openSubmit);
+
+  /* 反馈弹窗 */
+  document.getElementById('feedbackBtn').addEventListener('click', function(){
+    openModal('问题反馈',
+      '<p>播放、投稿、账号或版权问题，都可以在这里提交。</p>' +
+      '<div class="mfield"><label for="fbType">问题类型</label>' +
+      '<select id="fbType" style="width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid #e3d2c0;background:#fff;font-family:inherit;font-size:14px;">' +
+      '<option>播放异常</option><option>投稿与审核</option><option>账号问题</option><option>侵权举报</option><option>其他建议</option></select></div>' +
+      '<div class="mfield"><label for="fbText">详细描述</label>' +
+      '<textarea id="fbText" rows="4" placeholder="请说明发生时间、视频标题或具体页面"></textarea></div>' +
+      '<div class="mactions"><button class="btn" id="fbSend">提交反馈</button>' +
+      '<button class="btn btn-ghost" id="fbCancel">取消</button></div>');
+    document.getElementById('fbCancel').addEventListener('click', closeModal);
+    document.getElementById('fbSend').addEventListener('click', function(){
+      var v = document.getElementById('fbText').value.trim();
+      if(!v){ toast('请填写详细描述'); return; }
+      closeModal();
+      toast('反馈已收到，我们会在 24 小时内响应');
+    });
+  });
+
+  /* 分享按钮代理 */
+  mBody.addEventListener('click', function(e){
+    var b = e.target.closest('[data-share]');
+    if(!b) return;
+    var ch = b.getAttribute('data-share');
+    if(ch === '复制'){
+      var txt = '老卵俱乐部官方网站：上海本土文化原创视频品牌';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){ toast('分享文案已复制'); }).catch(function(){ toast('复制失败'); });
+      } else { toast('当前环境不支持自动复制'); }
+    } else {
+      toast('已生成' + ch + '分享文案，请粘贴到对应应用');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('on'); } else { toTop.classList.remove('on'); }
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+                </html>
